@@ -1,1 +1,522 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WireGuard4582</title>
+<style>
+*{box-sizing:border-box;font-family:tahoma,sans-serif}
+body{margin:0;background:#090d16;color:#f1f5f9;padding:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#111827;padding:12px;border-radius:10px;border:1px solid #1e293b;margin-bottom:12px}
+.brand{font-weight:bold;color:#38bdf8;font-size:15px}
+.row-btns{display:flex;gap:6px;flex-wrap:wrap}
+button{cursor:pointer;border:none;border-radius:8px;padding:9px 13px;font-weight:bold;font-size:12px;color:#fff;background:#2563eb}
+button:active{transform:scale(.97)}
+.g{background:#059669}
+.a{background:#d97706}
+.r{background:#dc2626}
+.s{background:#334155}
+.p{background:#7c3aed}
+.act{background:#0284c7;box-shadow:0 0 0 2px #7dd3fc}
+.box{background:#111827;border:1px solid #1e293b;border-radius:10px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:4px}
+input,select,textarea{width:100%;background:#090d16;color:#fff;border:1px solid #334155;border-radius:8px;padding:8px 10px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.st{background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:10px;text-align:center}
+.st b{display:block;font-size:16px;color:#38bdf8;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid #1e293b;padding:8px 6px;text-align:right}
+th{background:#090d16;color:#94a3b8}
+.ops{display:flex;gap:4px;flex-wrap:wrap}
+.ops button{padding:6px 8px;font-size:11px}
+.hide{display:none}
+#toast{position:fixed;bottom:14px;left:14px;right:14px;max-width:360px;margin:auto;background:#059669;color:#fff;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:bold;text-align:center;display:none;z-index:999}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:12px;z-index:998}
+.mcard{background:#111827;border:1px solid #334155;border-radius:10px;padding:14px;max-width:440px;width:100%}
+.sub-card{max-width:640px;margin:0 auto;background:#111827;border:1px solid #1e293b;border-radius:12px;padding:16px}
+.sub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(min-width:520px){.sub-grid{grid-template-columns:repeat(4,1fr)}}
+.sub-box{background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:10px;text-align:center}
+.sub-box span{display:block;font-size:11px;color:#94a3b8}
+.sub-box b{display:block;font-size:14px;color:#38bdf8;margin-top:4px}
+.prog{background:#090d16;border:1px solid #1e293b;border-radius:999px;height:10px;overflow:hidden;margin:10px 0}
+.prog-fill{height:100%;background:#10b981}
+</style>
+</head>
+<body>
 
+<div id="mainApp">
+  <div class="bar">
+    <div class="brand">WireGuard4582</div>
+    <div class="row-btns">
+      <button type="button" id="bCreate" class="act" onclick="go('create')">ساخت کانفیگ</button>
+      <button type="button" id="bDash" class="s" onclick="go('dash')">داشبورد (<span id="nCount">0</span>)</button>
+      <button type="button" class="a" onclick="copySub('all')">ساب کلی</button>
+    </div>
+  </div>
+
+  <!-- فرم ساخت و ویرایش -->
+  <div id="pCreate" class="box">
+    <h3 id="fTitle" style="margin:0 0 10px 0;font-size:14px">ساخت کانفیگ جدید</h3>
+    <input type="hidden" id="editKey" value="">
+    <div class="grid">
+      <div>
+        <label>اسم کانفیگ</label>
+        <input type="text" id="iName" value="WG4582_Game" placeholder="اسم کانفیگ">
+      </div>
+      <div>
+        <label>سرور</label>
+        <select id="iSrv">
+          <option value="امارات">امارات</option>
+          <option value="آلمان">آلمان</option>
+          <option value="ترکیه">ترکیه</option>
+          <option value="قطر">قطر</option>
+          <option value="فنلاند">فنلاند</option>
+          <option value="برزیل">برزیل</option>
+          <option value="فرانسه">فرانسه</option>
+        </select>
+      </div>
+      <div>
+        <label>نوع بازی</label>
+        <select id="iGame">
+          <option value="همه بازی‌ها">همه بازی‌ها</option>
+          <option value="پابجی موبایل">پابجی موبایل</option>
+          <option value="کالاف دیوتی">کالاف دیوتی</option>
+          <option value="فری فایر">فری فایر</option>
+          <option value="کلش رویال / کلنز">کلش رویال / کلنز</option>
+          <option value="ولورانت / فورتنایت">ولورانت / فورتنایت</option>
+          <option value="فیفا / FC">فیفا / FC</option>
+        </select>
+      </div>
+      <div>
+        <label>نوع سیم‌کارت</label>
+        <select id="iSim">
+          <option value="همه سیم‌کارت‌ها">همه سیم‌کارت‌ها</option>
+          <option value="همراه اول">همراه اول</option>
+          <option value="ایرانسل">ایرانسل</option>
+          <option value="رایتل">رایتل</option>
+          <option value="شاتل موبایل">شاتل موبایل</option>
+          <option value="وای‌فای خانگی">وای‌فای خانگی</option>
+        </select>
+      </div>
+      <div>
+        <label>حجم کل (گیگ)</label>
+        <input type="number" id="iVol" value="100" min="1">
+      </div>
+      <div>
+        <label>حجم مصرف‌شده (گیگ)</label>
+        <input type="number" id="iUsed" value="0" min="0">
+      </div>
+      <div>
+        <label>تعداد کاربر</label>
+        <input type="number" id="iUsr" value="1" min="1">
+      </div>
+      <div>
+        <label>مدت زمان (روز)</label>
+        <input type="number" id="iDay" value="60" min="1">
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:6px">
+        <button type="button" class="g" style="width:100%" onclick="saveCfg()">ثبت کانفیگ</button>
+        <button type="button" id="bCancel" class="s hide" onclick="clearEdit()">لغو</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- داشبورد -->
+  <div id="pDash" class="hide">
+    <div class="stats">
+      <div class="st">کل کانفیگ‌ها<b id="xTot">0</b></div>
+      <div class="st">فعال<b id="xAct" style="color:#34d399">0</b></div>
+      <div class="st">مجموع حجم<b id="xVol" style="color:#fbbf24">0</b></div>
+      <div class="st">کل کاربران<b id="xUsr" style="color:#c084fc">0</b></div>
+    </div>
+
+    <div class="box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <b style="font-size:14px">داشبورد کانفیگ‌ها</b>
+        <input type="text" id="qBox" oninput="paintDash()" placeholder="جستجو..." style="max-width:220px">
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>وضعیت</th>
+              <th>اسم</th>
+              <th>سرور</th>
+              <th>بازی / سیم‌کارت</th>
+              <th>حجم / مصرف / کاربر / روز</th>
+              <th>ساب</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBox"></tbody>
+        </table>
+      </div>
+      <div id="noRows" style="text-align:center;color:#94a3b8;padding:16px;font-size:13px">کانفیگی ساخته نشده است.</div>
+    </div>
+  </div>
+</div>
+
+<!-- صفحه لینک ساب -->
+<div id="subView" class="hide"></div>
+
+<!-- مودال مشاهده و کپی/دانلود کانفیگ -->
+<div id="modal">
+  <div class="mcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b id="mHdr" style="font-size:14px">کانفیگ</b>
+      <button type="button" class="r" style="padding:5px 10px" onclick="closeMod()">بستن</button>
+    </div>
+    <textarea id="mArea" rows="9" style="font-family:monospace;font-size:11px;direction:ltr;text-align:left;color:#34d399"></textarea>
+    <div class="ops" style="margin-top:10px">
+      <button type="button" onclick="copyArea()">کپی کانفیگ</button>
+      <button type="button" class="g" onclick="dlArea()">دانلود فایل .conf</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+var ENDPOINTS = {
+  'امارات': '185.177.125.44:51820',
+  'آلمان': '195.201.142.88:51820',
+  'ترکیه': '185.122.201.19:51820',
+  'قطر': '178.152.14.92:51820',
+  'فنلاند': '95.216.188.71:51820',
+  'برزیل': '177.54.148.33:51820',
+  'فرانسه': '51.158.112.64:51820'
+};
+
+var LIST = [];
+var CUR_FILE = 'WireGuard4582.conf';
+var SUB_TXT = '';
+var SUB_FILE = 'WireGuard4582.conf';
+var SUB_LINK = '';
+
+function loadStore(){
+  try {
+    var raw = localStorage.getItem('wg4582_items_sub_v1');
+    if (raw) LIST = JSON.parse(raw) || [];
+  } catch(e){ LIST = []; }
+}
+
+function saveStore(){
+  try {
+    localStorage.setItem('wg4582_items_sub_v1', JSON.stringify(LIST));
+  } catch(e){}
+}
+
+function wgKey(){
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  var out = '';
+  for (var i = 0; i < 43; i++){
+    var idx = Math.floor(Math.random() * 64);
+    if (i === 42) idx = idx & 60;
+    out += chars.charAt(idx);
+  }
+  return out + '=';
+}
+
+function makeWG(item){
+  var ep = ENDPOINTS[item.srv] || '185.177.125.44:51820';
+  var mtu = 1380;
+  if (item.game === 'پابجی موبایل') mtu = 1360;
+  else if (item.game === 'کالاف دیوتی') mtu = 1368;
+  else if (item.game === 'فری فایر') mtu = 1372;
+  else if (item.game === 'کلش رویال / کلنز') mtu = 1400;
+  else if (item.game === 'فیفا / FC') mtu = 1384;
+  if (item.sim === 'همراه اول') mtu = mtu - 12;
+  if (item.sim === 'ایرانسل') mtu = mtu - 8;
+
+  return '[Interface]\n' +
+    'PrivateKey = ' + item.priv + '\n' +
+    'Address = ' + item.ip + '/32\n' +
+    'DNS = 1.1.1.1, 1.0.0.1\n' +
+    'MTU = ' + mtu + '\n\n' +
+    '[Peer]\n' +
+    'PublicKey = ' + item.pub + '\n' +
+    'PresharedKey = ' + item.psk + '\n' +
+    'Endpoint = ' + ep + '\n' +
+    'AllowedIPs = 0.0.0.0/0, ::/0\n' +
+    'PersistentKeepalive = 15';
+}
+
+function makeSubUrl(id){
+  return location.origin + location.pathname + '?sub=' + encodeURIComponent(id);
+}
+
+function saveCfg(){
+  var name = (document.getElementById('iName').value || '').trim();
+  if (!name) name = 'WG4582_' + (LIST.length + 1);
+  var srv = document.getElementById('iSrv').value;
+  var game = document.getElementById('iGame').value;
+  var sim = document.getElementById('iSim').value;
+  var vol = parseInt(document.getElementById('iVol').value, 10) || 100;
+  var used = parseInt(document.getElementById('iUsed').value, 10) || 0;
+  if (used > vol) used = vol;
+  if (used < 0) used = 0;
+  var usr = parseInt(document.getElementById('iUsr').value, 10) || 1;
+  var day = parseInt(document.getElementById('iDay').value, 10) || 60;
+  var ek = document.getElementById('editKey').value;
+  var oct = Math.floor(Math.random() * 230) + 15;
+
+  if (ek){
+    for (var i = 0; i < LIST.length; i++){
+      if (LIST[i].id === ek){
+        LIST[i].name = name;
+        LIST[i].srv = srv;
+        LIST[i].game = game;
+        LIST[i].sim = sim;
+        LIST[i].vol = vol;
+        LIST[i].used = used;
+        LIST[i].usr = usr;
+        LIST[i].day = day;
+        LIST[i].ip = '10.66.' + ((i % 200) + 1) + '.' + oct;
+        break;
+      }
+    }
+    clearEdit();
+    showToast('کانفیگ ویرایش شد');
+  } else {
+    var item = {
+      id: 'k' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+      name: name,
+      srv: srv,
+      game: game,
+      sim: sim,
+      vol: vol,
+      used: used,
+      usr: usr,
+      day: day,
+      active: true,
+      priv: wgKey(),
+      pub: wgKey(),
+      psk: wgKey(),
+      ip: '10.66.' + ((LIST.length % 200) + 1) + '.' + oct
+    };
+    LIST.unshift(item);
+    showToast('کانفیگ ساخته شد و به داشبورد رفت');
+  }
+
+  saveStore();
+  updBadge();
+  go('dash');
+}
+
+function clearEdit(){
+  document.getElementById('editKey').value = '';
+  document.getElementById('fTitle').textContent = 'ساخت کانفیگ جدید';
+  document.getElementById('bCancel').classList.add('hide');
+}
+
+function editCfg(id){
+  for (var i = 0; i < LIST.length; i++){
+    if (LIST[i].id === id){
+      var it = LIST[i];
+      document.getElementById('editKey').value = it.id;
+      document.getElementById('iName').value = it.name;
+      document.getElementById('iSrv').value = it.srv;
+      document.getElementById('iGame').value = it.game;
+      document.getElementById('iSim').value = it.sim;
+      document.getElementById('iVol').value = it.vol;
+      document.getElementById('iUsed').value = it.used || 0;
+      document.getElementById('iUsr').value = it.usr;
+      document.getElementById('iDay').value = it.day;
+      document.getElementById('fTitle').textContent = 'ویرایش: ' + it.name;
+      document.getElementById('bCancel').classList.remove('hide');
+      go('create');
+      return;
+    }
+  }
+}
+
+function toggleCfg(id){
+  for (var i = 0; i < LIST.length; i++){
+    if (LIST[i].id === id){
+      LIST[i].active = !LIST[i].active;
+      saveStore();
+      paintDash();
+      showToast(LIST[i].active ? 'فعال شد' : 'غیرفعال شد');
+      return;
+    }
+  }
+}
+
+function delCfg(id){
+  var next = [];
+  for (var i = 0; i < LIST.length; i++){
+    if (LIST[i].id !== id) next.push(LIST[i]);
+  }
+  LIST = next;
+  saveStore();
+  updBadge();
+  paintDash();
+  showToast('کانفیگ حذف شد');
+}
+
+function viewCfg(id){
+  for (var i = 0; i < LIST.length; i++){
+    if (LIST[i].id === id){
+      var it = LIST[i];
+      var safe = it.name.replace(/[^a-zA-Z0-9_-]/g, '_') || 'WireGuard4582';
+      CUR_FILE = safe + '.conf';
+      document.getElementById('mHdr').textContent = 'کانفیگ: ' + it.name;
+      document.getElementById('mArea').value = makeWG(it);
+      document.getElementById('modal').style.display = 'flex';
+      return;
+    }
+  }
+}
+
+function closeMod(){
+  document.getElementById('modal').style.display = 'none';
+}
+
+function copyArea(){
+  var ta = document.getElementById('mArea');
+  copyRaw(ta.value, 'کانفیگ کپی شد');
+}
+
+function dlArea(){
+  dlRaw(document.getElementById('mArea').value, CUR_FILE);
+}
+
+function copySub(id){
+  var link = makeSubUrl(id);
+  copyRaw(link, 'لینک ساب کپی شد');
+}
+
+function copyRaw(txt, msg){
+  var inp = document.createElement('textarea');
+  inp.value = txt;
+  document.body.appendChild(inp);
+  inp.focus();
+  inp.select();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt);
+    } else {
+      document.execCommand('copy');
+    }
+  } catch(e){
+    try { document.execCommand('copy'); } catch(e2){}
+  }
+  document.body.removeChild(inp);
+  showToast(msg);
+}
+
+function dlRaw(txt, fname){
+  var a = document.createElement('a');
+  a.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt));
+  a.setAttribute('download', fname);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('فایل ' + fname + ' دانلود شد');
+}
+
+function go(page){
+  var isDash = (page === 'dash');
+  document.getElementById('pCreate').classList.toggle('hide', isDash);
+  document.getElementById('pDash').classList.toggle('hide', !isDash);
+  document.getElementById('bCreate').className = !isDash ? 'act' : 's';
+  document.getElementById('bDash').className = isDash ? 'act' : 's';
+  if (isDash) paintDash();
+}
+
+function updBadge(){
+  document.getElementById('nCount').textContent = LIST.length;
+}
+
+function paintDash(){
+  var q = (document.getElementById('qBox').value || '').trim().toLowerCase();
+  var sumVol = 0, sumUsr = 0, sumAct = 0;
+  for (var i = 0; i < LIST.length; i++){
+    sumVol += (parseInt(LIST[i].vol, 10) || 0);
+    sumUsr += (parseInt(LIST[i].usr, 10) || 0);
+    if (LIST[i].active) sumAct++;
+  }
+  document.getElementById('xTot').textContent = LIST.length;
+  document.getElementById('xAct').textContent = sumAct;
+  document.getElementById('xVol').textContent = sumVol;
+  document.getElementById('xUsr').textContent = sumUsr;
+
+  var html = '';
+  var shown = 0;
+  for (var j = 0; j < LIST.length; j++){
+    var c = LIST[j];
+    var u = parseInt(c.used, 10) || 0;
+    var hay = (c.name + ' ' + c.srv + ' ' + c.game + ' ' + c.sim).toLowerCase();
+    if (q && hay.indexOf(q) === -1) continue;
+    shown++;
+    html += '<tr style="' + (c.active ? '' : 'opacity:.5') + '">' +
+      '<td><button type="button" class="' + (c.active ? 'g' : 'r') + '" onclick="toggleCfg(\'' + c.id + '\')">' + (c.active ? 'فعال' : 'غیرفعال') + '</button></td>' +
+      '<td><b>' + c.name + '</b><br><span style="color:#94a3b8;font-size:11px">' + c.ip + '</span></td>' +
+      '<td>' + c.srv + '</td>' +
+      '<td>' + c.game + '<br><span style="color:#94a3b8;font-size:11px">' + c.sim + '</span></td>' +
+      '<td>' + c.vol + 'G کل / ' + u + 'G مصرف<br><span style="color:#94a3b8;font-size:11px">' + c.usr + ' کاربر / ' + c.day + ' روز</span></td>' +
+      '<td><div class="ops">' +
+        '<button type="button" class="a" onclick="copySub(\'' + c.id + '\')">کپی ساب</button>' +
+        '<a href="' + makeSubUrl(c.id) + '" style="background:#7c3aed;color:#fff;text-decoration:none;padding:6px 8px;border-radius:8px;font-size:11px;font-weight:bold">باز کردن ساب</a>' +
+      '</div></td>' +
+      '<td><div class="ops">' +
+        '<button type="button" onclick="viewCfg(\'' + c.id + '\')">کد / دانلود</button>' +
+        '<button type="button" class="a" onclick="editCfg(\'' + c.id + '\')">ویرایش</button>' +
+        '<button type="button" class="r" onclick="delCfg(\'' + c.id + '\')">حذف</button>' +
+      '</div></td>' +
+    '</tr>';
+  }
+  document.getElementById('rowsBox').innerHTML = html;
+  document.getElementById('noRows').style.display = shown ? 'none' : 'block';
+}
+
+function showToast(txt){
+  var el = document.getElementById('toast');
+  el.textContent = txt;
+  el.style.display = 'block';
+  clearTimeout(window._tm);
+  window._tm = setTimeout(function(){ el.style.display = 'none'; }, 2400);
+}
+
+function renderSubPage(sub){
+  document.getElementById('mainApp').classList.add('hide');
+  var sv = document.getElementById('subView');
+  sv.classList.remove('hide');
+  SUB_LINK = location.href;
+
+  if (sub === 'all'){
+    var actList = [];
+    var totVol = 0, totUsed = 0, totUsr = 0, maxDay = 0, cfgText = '';
+    for (var i = 0; i < LIST.length; i++){
+      if (LIST[i].active){
+        actList.push(LIST[i]);
+        totVol += (parseInt(LIST[i].vol, 10) || 0);
+        totUsed += (parseInt(LIST[i].used, 10) || 0);
+        totUsr += (parseInt(LIST[i].usr, 10) || 0);
+        if ((parseInt(LIST[i].day, 10) || 0) > maxDay) maxDay = parseInt(LIST[i].day, 10) || 0;
+        cfgText += '# ' + LIST[i].name + ' (' + LIST[i].srv + ')\n' + makeWG(LIST[i]) + '\n\n';
+      }
+    }
+    SUB_TXT = cfgText.trim() || '# No active config';
+    SUB_FILE = 'WireGuard4582_All.conf';
+    var pct = totVol > 0 ? Math.min(100, Math.round((totUsed / totVol) * 100)) : 0;
+
+    sv.innerHTML = '<div class="sub-card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+        '<b style="font-size:15px;color:#38bdf8">ساب کلی WireGuard4582 (' + actList.length + ' کانفیگ فعال)</b>' +
+        '<a href="' + location.pathname + '" style="background:#334155;color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:bold">پنل مدیریت</a>' +
+      '</div>' +
+      '<div class="sub-grid">' +
+        '<div class="sub-box"><span>حجم کل</span><b>' + totVol + ' GB</b></div>' +
+        '<div class="sub-box"><span>مصرف‌شده</span><b style="color:#fbbf24">' + totUsed + ' GB</b></div>' +
+        '<div class="sub-box"><span>تعداد کاربر</span><b style="color:#c084fc">' + totUsr + ' کاربر</b></div>' +
+        '<div class="sub-box"><span>بیشترین زمان</span><b style="color:#34d399">' + maxDay + ' روز</b></div>' +
+      '</div>' +
+      '<div class="prog"><div class="prog-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="ops" style="margin:12px 0">' +
+        '<button type="button" onclick="copyRaw(SUB_TXT,\'متن کانفیگ کپی شد\')">کپی کانفیگ</button>' +
+        '<button type="button" class="g" onclick="dlRaw(SUB_TXT,SUB_FILE)">دانلود فایل .conf</button>' +
+        '<button type="button" class="a" onclick="copyRaw(SU
